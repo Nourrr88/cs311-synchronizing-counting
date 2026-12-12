@@ -1,0 +1,31 @@
+$ python demo.py trace 1 3
+q (start): {1, 3}
+after a / ordinary: r = {2, 4}, s = {1, 3}
+after a / shared: physical = {1, 3}, r owes +1
+after b / ordinary: q = {2, 4}
+after b / shared: q = {2, 4} (marker cleared)
+same final set: True
+$ python demo.py match ab --block ab --min 2 --max 5
+REJECT
+$ python demo.py match abab --block ab --min 2 --max 5
+ACCEPT
+$ python demo.py match ababababab --block ab --min 2 --max 5
+ACCEPT
+$ python demo.py match abababababab --block ab --min 2 --max 5
+REJECT
+$ python demo.py match aba --block ab --min 2 --max 5
+REJECT
+$ python -m unittest -v
+test_alternation_against_python_re (test_demo.TestCounting.test_alternation_against_python_re) ... ok
+test_empty_and_singleton (test_demo.TestCounting.test_empty_and_singleton) ... ok
+test_equal_results_for_all_32_subsets (test_demo.TestCounting.test_equal_results_for_all_32_subsets) ... ok
+test_increment_calls (test_demo.TestCounting.test_increment_calls) ... ok
+test_invalid_bounds_or_blocks (test_demo.TestCounting.test_invalid_bounds_or_blocks) ... ok
+test_literal_boundaries (test_demo.TestCounting.test_literal_boundaries) ... ok
+test_reject_bad_counts (test_demo.TestCounting.test_reject_bad_counts) ... ok
+test_trace (test_demo.TestCounting.test_trace) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.013s
+
+OK
